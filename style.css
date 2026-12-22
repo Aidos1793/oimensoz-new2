@@ -37,6 +37,13 @@ time {
   font: 14px/1.1 system-ui, sans-serif;
 }
 
+aside {
+  padding: 0rem 0.5rem;
+  border-radius: 12px;
+  border-left: 4px solid #44f198;
+  font-size: 0.85em;
+}
+
 @media (prefers-color-scheme: dark) {
   body { color: #ddd; background: #2C2E35; }
   time { color: #a3a3a3; }
