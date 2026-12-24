@@ -66,3 +66,36 @@ h1 { color: #f14b57;}
 footer { margin-top: 3rem; color: #a3a3a3;
 font: 14px/1.1 system-ui, sans-serif;
 text-align: center; }
+
+/* ===== НОВОГОДНЕЕ ОФОРМЛЕНИЕ: удалить после праздников ===== */
+:root { --snow: #9dbde6; }
+
+body {
+  background-image: linear-gradient(#e6f0fc, transparent 45%);
+  background-repeat: no-repeat;
+}
+
+h1.ny::before {
+  content: "🎄 ";
+  content: "🎄 " / "";
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(3px 3px at 20px 30px, var(--snow), transparent),
+    radial-gradient(2px 2px at 90px 120px, var(--snow), transparent),
+    radial-gradient(3px 3px at 160px 60px, var(--snow), transparent),
+    radial-gradient(2px 2px at 220px 180px, var(--snow), transparent);
+  background-size: 250px 250px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root { --snow: #ffffff; }
+  body { background-image: linear-gradient(#1b2a3d, transparent 45%); }
+}
+/* ===== конец новогоднего оформления ===== */
