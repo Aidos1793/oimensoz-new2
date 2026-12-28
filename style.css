@@ -1,101 +1,180 @@
+
+/* ========================================
+   ОСНОВНЫЕ НАСТРОЙКИ
+======================================== */
+
+:root {
+    --snow: #9dbde6;
+    --text: #222;
+    --background: #F5F5F7;
+    --card: #fafafa;
+    --link: #2987F9;
+    --heading: #f14b57;
+    --muted: #6b6b6b;}
+
+* { box-sizing: border-box; }
+
 body {
-  max-width: 65ch;
-  margin: 2rem auto;
-  padding: 0 1rem;
-  font: 17px/1.6 system-ui, sans-serif;
-  color: #222;
-  background: #F5F5F7;
-}
+    position: relative;
+    max-width: 65ch;
+    margin: 2rem auto;
+    padding: 0 1rem;
+
+    font: 17px/1.6 system-ui, sans-serif;
+
+    color: var(--text);
+    background-color: var(--background);
+    background-image: linear-gradient(#e6f0fc, transparent 45%);
+    background-repeat: no-repeat;}
+
+/* ========================================
+   ТИПОГРАФИКА
+======================================== */
+
+h1,h2 { text-wrap: balance;}
+
+h1 { color: var(--heading);}
+
+p { text-wrap: pretty;}
+
+/* Новогодняя ёлка возле главного заголовка */
+
+h1.ny::before { content: "🎄 ";}
+
+/* ========================================
+   ССЫЛКИ
+======================================== */
+
+a {
+    color: var(--link);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;}
+
+a:hover {
+    color: var(--heading);
+    text-decoration: underline;}
+
+a:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 4px;
+    border-radius: 3px;}
+
+/* ========================================
+   КАРТОЧКИ И НАВИГАЦИЯ
+======================================== */
 
 article, nav {
-  background: #fafafa;
-  padding: 0.01rem 1.3rem;
-  border-radius: 20px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
-}
+    background: var(--card);
+    padding: 0.01rem 1.3rem;
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);}
 
-img { max-width: 100%; height: auto;
-      border-radius: 20px;
-      display: block;
-      margin: 1.5rem auto;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
- }
+li + li { margin-top: 15px;}
 
-figure { margin: 1.5rem 0; }
+/* ========================================
+   ИЗОБРАЖЕНИЯ
+======================================== */
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 1.5rem auto;
+
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);}
+
+figure { margin: 1.5rem 0;}
 
 figcaption {
-  margin-top: 1rem;
-  color: #6b6b6b;
-  font: 14px/1.4 system-ui, sans-serif;
-  text-align: center;
-}
+    margin-top: 1rem;
+    color: var(--muted);
+    font: 14px/1.4 system-ui, sans-serif;
+    text-align: center;}
 
-a { color: #2987F9; }
+/* ========================================
+   ДОПОЛНИТЕЛЬНЫЕ ЭЛЕМЕНТЫ
+======================================== */
 
 time {
-  color: #6b6b6b;
-  font: 14px/1.1 system-ui, sans-serif;
-}
+    color: var(--muted);
+    font: 14px/1.1 system-ui, sans-serif;}
 
 aside {
-  padding: 0rem 0.5rem;
-  border-radius: 12px;
-  border-left: 4px solid #44f198;
-  font-size: 0.85em;
-}
+    padding: 0 0.5rem;
+    border-radius: 12px;
+    border-left: 4px solid #44f198;
+    font-size: 0.85em;}
+
+footer {
+    margin-top: 3rem;
+    color: #a3a3a3;
+    font: 14px/1.1 system-ui, sans-serif;
+    text-align: center;}
+
+/* ========================================
+   ТЁМНАЯ ТЕМА
+======================================== */
 
 @media (prefers-color-scheme: dark) {
-  body { color: #ddd; background: #2C2E35; }
-  time { color: #a3a3a3; }
-  article, nav { background: #45484E; }
+    :root {
+        --snow: #ffffff;
+        --text: #ddd;
+        --background: #2C2E35;
+        --card: #45484E;
+        --muted: #a3a3a3;}
+
+    body { background-image: linear-gradient(#1b2a3d, transparent 45%);}
 }
 
-::selection { background: #ffd54a; color: #222; }
-a { font-weight: 600;
-text-decoration: none; }
-
-li + li {
-  margin-top: 15px;
-}
-
-h1, h2 { text-wrap: balance; }
-p { text-wrap: pretty; }
-
-h1 { color: #f14b57;}
-
-footer { margin-top: 3rem; color: #a3a3a3;
-font: 14px/1.1 system-ui, sans-serif;
-text-align: center; }
-
-/* ===== НОВОГОДНЕЕ ОФОРМЛЕНИЕ: удалить после праздников ===== */
-:root { --snow: #9dbde6; }
-
-body {
-  background-image: linear-gradient(#e6f0fc, transparent 45%);
-  background-repeat: no-repeat;
-}
-
-h1.ny::before {
-  content: "🎄 ";
-  content: "🎄 " / "";
-}
+/* ========================================
+   НОВОГОДНЕЕ ОФОРМЛЕНИЕ: СНЕГ
+======================================== */
 
 body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    radial-gradient(3px 3px at 20px 30px, var(--snow), transparent),
-    radial-gradient(2px 2px at 90px 120px, var(--snow), transparent),
-    radial-gradient(3px 3px at 160px 60px, var(--snow), transparent),
-    radial-gradient(2px 2px at 220px 180px, var(--snow), transparent);
-  background-size: 250px 250px;
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(3px 3px at 20px 30px, var(--snow), transparent),
+        radial-gradient(2px 2px at 90px 120px, var(--snow), transparent),
+        radial-gradient(3px 3px at 160px 60px, var(--snow), transparent),
+        radial-gradient(2px 2px at 220px 180px, var(--snow), transparent);
+
+    background-size: 250px 250px;}
+
+/* Содержимое располагается поверх снега */
+
+body > * {
+    position: relative;
+    z-index: 1;}
+
+/* ========================================
+   ВЫДЕЛЕНИЕ ТЕКСТА
+======================================== */
+
+::selection {
+    background: #ffd54a;
+    color: #222;}
+
+/* ========================================
+   МОБИЛЬНЫЕ УСТРОЙСТВА
+======================================== */
+
+@media (max-width: 480px) {
+    body {
+        margin: 1.2rem auto;
+        padding: 0 0.8rem;}
+
+    article, nav {
+        padding: 0.01rem 1rem;
+        border-radius: 16px;}
 }
 
-@media (prefers-color-scheme: dark) {
-  :root { --snow: #ffffff; }
-  body { background-image: linear-gradient(#1b2a3d, transparent 45%); }
-}
-/* ===== конец новогоднего оформления ===== */
+/* ========================================
+   КОНЕЦ СТИЛЕЙ
+======================================== */
